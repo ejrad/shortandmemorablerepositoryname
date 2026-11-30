@@ -43,4 +43,22 @@
     <description>Windows: Suppressed - noisy taskhost/dllhost Sysmon rule</description>
   </rule>
 
+  <rule id="100207" level="0">
+    <if_sid>92066</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)^C:\\Windows\\(System32|SysWOW64)\\SecEdit\.exe$</field>
+    <field name="win.eventdata.parentImage" type="pcre2">(?i)^C:\\Windows\\(System32|SysWOW64)\\WindowsPowerShell\\v1\.0\\powershell\.exe$</field>
+    <description>Windows: Suppressed - PowerShell SecEdit policy check</description>
+  </rule>
+
+  <rule id="100208" level="0">
+    <if_sid>92200</if_sid>
+    <field name="win.eventdata.targetFilename" type="pcre2">(?i)(__PSScriptPolicyTest_|\\ossec-agent\\)</field>
+    <description>Windows: Suppressed - PowerShell policy test / Wazuh temp script</description>
+  </rule>
+
+  <rule id="100209" level="0">
+    <if_sid>594,750,60608,60642,60646,61104,67023,67028,92021</if_sid>
+    <description>Windows: Suppressed - routine registry syscheck, licensing, service, logon, and PS delete noise</description>
+  </rule>
+
 </group>

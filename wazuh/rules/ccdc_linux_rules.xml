@@ -382,7 +382,7 @@
   </rule>
 
   <rule id="102036" level="13">
-    <if_sid>514,515,516</if_sid>
+    <if_sid>510</if_sid>
     <description>Rootcheck anomaly</description>
     <mitre>
       <id>T1014</id>

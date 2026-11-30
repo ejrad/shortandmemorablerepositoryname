@@ -308,7 +308,7 @@
     <if_sid>61604</if_sid>
     <field name="win.system.channel" type="pcre2">^Microsoft-Windows-Sysmon/Operational$</field>
     <field name="win.system.eventID" type="pcre2">^2$</field>
-    <field name="win.eventdata.targetFilename" type="pcre2" negate="yes">(?i)\\+AppData\\+Local\\+(Microsoft\\+(Edge\\+(Update|Application|User Data)|OneDrive)|Google\\+Chrome\\+(User Data|Application)|Packages\\+MicrosoftWindows\.Client\.CBS_[^\\]+\\+LocalState\\+EBWebView)\\+</field>
+    <field name="win.eventdata.targetFilename" type="pcre2" negate="yes">(?i)\\+AppData\\+Local\\+(Microsoft\\+(Edge\\+(Update|Application|User Data)|OneDrive)|Google\\+Chrome\\+(User Data|Application)|Packages\\+[^\\]+\\+(LocalState\\+EBWebView|TempState))\\+</field>
     <description>Timestomp: $(win.eventdata.targetFilename)</description>
     <mitre>
       <id>T1070.006</id>
