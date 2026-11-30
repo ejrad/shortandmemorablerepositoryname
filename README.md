@@ -13,22 +13,22 @@
 
 *(Linux installers enable `ufw logging on` or `firewalld --set-log-denied=all` if active; for raw `iptables`, log drops with `--log-prefix "[UFW BLOCK] "` to trigger port-scan rule `102017`.)*
 
-## 1. Debian Server Host (`dist/wazuh-server-debian.tar.gz`)
+## 1. Linux Server Host (`dist/wazuh-server-linux.tar.gz`)
 
 ```bash
-curl -fSLO https://raw.githubusercontent.com/ejrad/shortandmemorablerepositoryname/main/dist/wazuh-server-debian.tar.gz
-tar -xzf wazuh-server-debian.tar.gz
-sudo bash scripts/server/install-wazuh-server-debian.sh
+curl -fSLO https://raw.githubusercontent.com/ejrad/shortandmemorablerepositoryname/main/dist/wazuh-server-linux.tar.gz
+tar -xzf wazuh-server-linux.tar.gz
+sudo bash scripts/server/install-wazuh-server-linux.sh
 ```
 
-Dashboard: `https://<DEBIAN_SERVER_IP>`
+Dashboard: `https://<LINUX_SERVER_IP>`
 
 ## 2. Linux Endpoints (`dist/wazuh-agent-linux.tar.gz`)
 
 ```bash
 curl -fSLO https://raw.githubusercontent.com/ejrad/shortandmemorablerepositoryname/main/dist/wazuh-agent-linux.tar.gz
 tar -xzf wazuh-agent-linux.tar.gz
-sudo bash scripts/agents/install-wazuh-agent-linux.sh <DEBIAN_SERVER_IP>
+sudo bash scripts/agents/install-wazuh-agent-linux.sh <LINUX_SERVER_IP>
 ```
 
 ## 3. Windows Endpoints (`dist/wazuh-agent-windows.tar.gz`)
@@ -38,10 +38,10 @@ Elevated PowerShell:
 curl.exe -fSLO https://raw.githubusercontent.com/ejrad/shortandmemorablerepositoryname/main/dist/wazuh-agent-windows.tar.gz
 tar -xzf wazuh-agent-windows.tar.gz
 Set-ExecutionPolicy -Scope Process Bypass
-.\scripts\agents\install-wazuh-agent-windows.ps1 -ManagerIp <DEBIAN_SERVER_IP> -InstallSysmon
+.\scripts\agents\install-wazuh-agent-windows.ps1 -ManagerIp <LINUX_SERVER_IP> -InstallSysmon
 ```
 
-## 4. Useful Commands (Debian Server)
+## 4. Useful Commands (Linux Server)
 
 Find generated dashboard `admin` password:
 ```bash

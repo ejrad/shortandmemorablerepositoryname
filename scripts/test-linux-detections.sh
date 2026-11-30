@@ -10,7 +10,7 @@ KALI_IP="${1:-}"
 if [[ -z "$KALI_IP" ]]; then
     read -r -p "Enter Kali IP (for reverse shell / network tests): " KALI_IP
 fi
-DEBIAN_IP="$(hostname -I | awk '{print $1}')"
+LINUX_IP="$(hostname -I | awk '{print $1}')"
 
 pause_for_kali() {
     local prompt="$1"
@@ -97,8 +97,8 @@ if pause_for_kali "Start a listener on Kali:  nc -lvnp 4444"; then
 fi
 
 pause_for_kali "Run SSH brute force & Nmap scan on Kali:
-  hydra -l fakeuser -P /usr/share/wordlists/fasttrack.txt -t 4 -f ssh://${DEBIAN_IP}
-  nmap -Pn -p 1-50 ${DEBIAN_IP}" || true
+  hydra -l fakeuser -P /usr/share/wordlists/fasttrack.txt -t 4 -f ssh://${LINUX_IP}
+  nmap -Pn -p 1-50 ${LINUX_IP}" || true
 
 if [[ -f /etc/ssh/sshd_config ]]; then
     ORIG_PERMIT="$(grep -E '^#?PermitRootLogin' /etc/ssh/sshd_config | head -n1 || true)"
@@ -106,7 +106,7 @@ if [[ -f /etc/ssh/sshd_config ]]; then
     if [[ "${ans,,}" != "skip" ]]; then
         sed -i 's/^#\?PermitRootLogin.*/PermitRootLogin yes/' /etc/ssh/sshd_config
         systemctl restart ssh 2>/dev/null || systemctl restart sshd 2>/dev/null || true
-        pause_for_kali "Run on Kali:  ssh root@${DEBIAN_IP}" || true
+        pause_for_kali "Run on Kali:  ssh root@${LINUX_IP}" || true
         if [[ -n "$ORIG_PERMIT" ]]; then
             sed -i "s|^PermitRootLogin yes|${ORIG_PERMIT}|" /etc/ssh/sshd_config
         else

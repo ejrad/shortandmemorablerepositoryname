@@ -7,8 +7,8 @@ DIST = ROOT / "dist"
 DIST.mkdir(exist_ok=True)
 
 BUNDLES = {
-    "wazuh-server-debian.tar.gz": [
-        "scripts/server/install-wazuh-server-debian.sh",
+    "wazuh-server-linux.tar.gz": [
+        "scripts/server/install-wazuh-server-linux.sh",
         "scripts/server/check-wazuh-rule-ids.py",
         "scripts/test-linux-detections.sh",
         "scripts/lib/common.sh",
