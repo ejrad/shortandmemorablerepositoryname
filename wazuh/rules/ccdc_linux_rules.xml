@@ -34,8 +34,8 @@
   </rule>
 
   <rule id="102004" level="10">
-    <if_group>syslog</if_group>
-    <match type="pcre2">Successful su for root</match>
+    <if_group>syslog|pam</if_group>
+    <match type="pcre2">(Successful su for root|pam_unix\(su(-l)?:session\): session opened for user root|\(to root\) .* on )</match>
     <description>su to root</description>
     <mitre>
       <id>T1548</id>
@@ -197,7 +197,7 @@
   <rule id="102018" level="12">
     <if_group>audit</if_group>
     <field name="audit.key" type="pcre2">^ccdc_exec$</field>
-    <match type="pcre2">(?i)(python[0-9.]*\b.*(subprocess|pty\.spawn|socket|os\.system)|perl\b.*(socket|IO::Socket)|php\b.*(fsockopen|shell_exec|system\()|ruby\b.*TCPSocket|mkfifo\b.*/tmp/)</match>
+    <match type="pcre2">(?i)(python[0-9.]*\b.*(subprocess|pty\.spawn|socket|os\.system)|perl\b.*(socket|IO::Socket)|php\b.*(fsockopen|shell_exec|system\()|ruby\b.*TCPSocket|mkfifo\b.*/(tmp|dev/shm|var/tmp)/)</match>
     <description>Script revshell: $(audit.exe)</description>
     <mitre>
       <id>T1059</id>

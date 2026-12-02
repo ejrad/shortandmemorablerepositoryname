@@ -5,8 +5,8 @@ Run from the extracted bundle on the Linux host:
 ```bash
 sudo bash scripts/test-linux-detections.sh <KALI_IP>
 ```
-- Runs all local host detections and cleans up temporary files/users automatically.
-- Pauses and prints the exact **Kali** commands for reverse shell (`102009`), SSH brute force (`102002`), Nmap (`102017`/`102019`), and optional root SSH (`102003`, auto-reverting `PermitRootLogin`).
+- Runs all local host detections (including `/dev/shm` + `/var/tmp` + `LD_PRELOAD=`, `mkfifo`, `systemctl stop`, `tcpdump`, `/usr/local/bin` FIM, and conditional web/mail/Splunk tests) and cleans up temporary files/users automatically.
+- Pauses and prints the exact **Kali** commands for reverse shell (`102009`), SSH brute force (`102002`), Nmap (`102017`/`102019`), detected FTP/Mail/Cockpit brute force (`102023`–`102028`), and optional root SSH (`102003`, auto-reverting `PermitRootLogin`).
 
 ---
 

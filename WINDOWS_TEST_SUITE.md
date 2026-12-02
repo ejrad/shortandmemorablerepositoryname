@@ -6,8 +6,8 @@ Run from the extracted `wazuh-agent-windows.tar.gz` bundle in an **elevated Powe
 Set-ExecutionPolicy -Scope Process Bypass
 .\scripts\test-windows-detections.ps1 -KaliIp <KALI_IP>
 ```
-- Runs safe local detection tests (`101001`–`101003`, `101012`, `101015`–`101017`, `101019`, `101023`, `101024`, `101028`, `101030`, `101032`) and cleans up all temporary files, registry values, tasks, and test users.
-- Prints the optional **Kali** `hydra` command for `101004` / `101005` (Windows brute force).
+- Enables required Windows `auditpol` subcategories (`Logon`, `Credential Validation`, `Other Object Access Events`, `Audit Policy Change`, `Filtering Platform Policy Change`) and PowerShell ScriptBlock Logging (`4104`), runs safe local detection tests (`101001`–`101003`, `101008`, `101012`, `101015`–`101021`, `101023`–`101025`, `101028`–`101032`, `101037`, `101039`, `101041`–`101043`), and cleans up all temporary files, registry values, WMI filters, tasks, and test users.
+- Includes interactive prompts (with `'skip'` / opt-in) for **Kali** `nxc smb` (`101004`/`101005`), **Kali** `xfreerdp` (`101009`/`101010`), Defender RTP toggle (`101007`), safe LSASS `OpenProcess` (`101014`), WinRM (`101034`), System log clear (`101011`), AD/DC `impacket` tests (`101026`, `101027`, `101036`, `101038`), and manual lab checks (`101022`, `101033`, `101035`, `101040`).
 
 ---
 

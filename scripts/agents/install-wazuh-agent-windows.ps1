@@ -51,6 +51,16 @@ if ($InstallSysmon) {
     Write-Ok 'Sysmon installed.'
 }
 
+Write-Step 'Enabling Windows Security Audit Policies & PowerShell ScriptBlock Logging'
+auditpol /set /subcategory:"Logon" /success:enable /failure:enable | Out-Null
+auditpol /set /subcategory:"Credential Validation" /success:enable /failure:enable | Out-Null
+auditpol /set /subcategory:"Other Object Access Events" /success:enable /failure:enable | Out-Null
+auditpol /set /subcategory:"Audit Policy Change" /success:enable /failure:enable | Out-Null
+auditpol /set /subcategory:"Filtering Platform Policy Change" /success:enable /failure:enable | Out-Null
+$sbPath = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging'
+New-Item -Path $sbPath -Force | Out-Null
+Set-ItemProperty -Path $sbPath -Name 'EnableScriptBlockLogging' -Value 1 -Type DWord -Force
+
 Write-Step 'Configuring agent ports and starting WazuhSvc'
 Set-WazuhAgentPorts -EventsPort $EventsPort -EnrollPort $EnrollPort
 Restart-ServiceSafe -Name 'WazuhSvc'
